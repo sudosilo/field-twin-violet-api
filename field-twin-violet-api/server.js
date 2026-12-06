@@ -1,7 +1,8 @@
 // Field Twin Violet API v2
 // BLUE PHONE: photo reader and archive relay for Field Twin Violet. Holds the Anthropic key so the phone never does.
 // Endpoints: GET /, GET /health, POST /extract, POST /archive
-import express from "express";
+import express from "express"
+import helmet from 'helmet';;
 import cors from "cors";
 import crypto from "node:crypto";
 import { redis } from "./redis.js";
@@ -10,6 +11,7 @@ import { dropboxReady, archivePhoto } from "./dropbox.js";
 import { setupDatabase, schemaState } from "./db.js";
 
 const app = express();
+app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false, crossOriginOpenerPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' }, xFrameOptions: false }));
 app.set("trust proxy", 2);
 app.use(express.json({ limit: "14mb" }));
 
